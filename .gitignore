@@ -1,0 +1,143 @@
+# Logistik Bencana AI - Git Ignore File
+
+# ==========================================
+# PERSONAL & INTERNAL FILES (DO NOT COMMIT)
+# ==========================================
+UNTUK_RONAL_BACA_INI.md
+RINGKASAN_SETUP_DOKUMENTASI.md
+*VERIFICATION*.md
+*CHECKLIST*.md
+
+# ==========================================
+# ENVIRONMENT & SECRETS
+# ==========================================
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+secrets/
+
+# ==========================================
+# BACKEND (Laravel)
+# ==========================================
+backend/vendor/
+backend/node_modules/
+backend/.env
+backend/.env.backup
+backend/.phpunit.result.cache
+backend/Homestead.json
+backend/Homestead.yaml
+backend/npm-debug.log
+backend/yarn-error.log
+backend/storage/*.key
+backend/storage/app/*
+!backend/storage/app/.gitignore
+!backend/storage/app/public
+backend/storage/framework/cache/*
+!backend/storage/framework/cache/.gitignore
+backend/storage/framework/sessions/*
+!backend/storage/framework/sessions/.gitignore
+backend/storage/framework/testing/*
+!backend/storage/framework/testing/.gitignore
+backend/storage/framework/views/*
+!backend/storage/framework/views/.gitignore
+backend/storage/logs/*
+!backend/storage/logs/.gitignore
+backend/bootstrap/cache/*
+!backend/bootstrap/cache/.gitignore
+backend/public/hot
+backend/public/storage
+
+# SQLite databases
+backend/*.sqlite
+backend/*.sqlite-journal
+backend/database/*.sqlite
+backend/database/*.sqlite-journal
+
+# ==========================================
+# FRONTEND (Expo/React Native)
+# ==========================================
+frontend/node_modules/
+frontend/.expo/
+frontend/.expo-shared/
+frontend/dist/
+frontend/npm-debug.*
+frontend/*.jks
+frontend/*.p8
+frontend/*.p12
+frontend/*.keystore
+frontend/*.mobileprovision
+frontend/*.orig.*
+frontend/web-build/
+frontend/.env
+frontend/.env.local
+
+# ==========================================
+# AI SERVICE (Python)
+# ==========================================
+ai-service/__pycache__/
+ai-service/*.py[cod]
+ai-service/*$py.class
+ai-service/*.so
+ai-service/.Python
+ai-service/venv/
+ai-service/env/
+ai-service/ENV/
+ai-service/.venv
+ai-service/pip-log.txt
+ai-service/pip-delete-this-directory.txt
+ai-service/.pytest_cache/
+ai-service/.coverage
+ai-service/htmlcov/
+ai-service/*.egg-info/
+ai-service/dist/
+ai-service/build/
+
+# ==========================================
+# IDEs & EDITORS
+# ==========================================
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# KIRO IDE
+# ==========================================
+.kiro/cache/
+.kiro/temp/
+
+# ==========================================
+# LOGS & TEMPORARY FILES
+# ==========================================
+*.log
+logs/
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# ==========================================
+# OS GENERATED
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ==========================================
+# DOCUMENTATION (Keep these)
+# ==========================================
+# All .md files in Paket_Dokumen_Logistik_Bencana_AI/ are kept
+# All .docx files are kept for reference
