@@ -3,6 +3,20 @@
 ═══════════════════════════════════════════════════════════════════════
 Status: LENGKAP & SIAP EKSEKUSI | Updated: 29 Desember 2026
 
+🔴 URGENT - DISKUSI TIM REQUIRED!
+═══════════════════════════════════════════════════════════════════════
+   
+   ⚠️⚠️⚠️ DISKUSI_ARSITEKTUR_AI.md ⚠️⚠️⚠️
+   
+   TIM HARUS DISKUSI & PILIH ARSITEKTUR:
+   - Opsi A: Backend Only (Simple, cepat) ⭐ Recommended
+   - Opsi B: AI Service Terpisah (Complex, impressive)
+   - Opsi C: Hybrid (Start simple, upgrade optional) ⭐⭐
+   
+   📌 BACA & VOTE SEBELUM MULAI WEEK 2!
+   📌 Keputusan ini BLOCKING development timeline!
+
+═══════════════════════════════════════════════════════════════════════
 🎯 MULAI DARI SINI:
 ═══════════════════════════════════════════════════════════════════════
 
@@ -54,7 +68,7 @@ Status: LENGKAP & SIAP EKSEKUSI | Updated: 29 Desember 2026
    
    📌 BACA INI untuk memahami alur sistem secara visual!
 
-1c. 📖 PENJELASAN_SISTEM_NARRATIVE.md (~30 pages) ⭐⭐ NEW!
+1c. 📖 PENJELASAN_SISTEM_NARRATIVE.md (~30 pages) ⭐⭐
    ✅ Penjelasan LENGKAP dalam bentuk CERITA/PARAGRAF
    ✅ Alur kerja per role dijelaskan seperti story
    ✅ Contoh kasus nyata penggunaan sistem
@@ -62,6 +76,47 @@ Status: LENGKAP & SIAP EKSEKUSI | Updated: 29 Desember 2026
    ✅ End-to-end walkthrough sistem
    
    📌 BACA INI untuk memahami sistem dengan mudah (Recommended!)
+
+1d. 🎨 UI_UX_DESIGN_SYSTEM.md (~40 pages) ⭐⭐ NEW!
+   ✅ Complete Design System (Colors, Typography, Components)
+   ✅ Screen layouts dengan ASCII mockups detail
+   ✅ React Native Paper implementation guide
+   ✅ Mencegah tampilan "AI slop" (generic/boring)
+   ✅ Professional, modern, disaster relief theme
+   ✅ Code examples untuk setiap component
+   
+   📌 WAJIB untuk Frontend Team! Anti-AI-slop design!
+
+1e. 🤖 CARA_PAKAI_AI_ASSISTANT.md (~35 pages) ⭐⭐⭐ NEW!
+   ✅ Panduan menggunakan AI (Kiro/Claude/ChatGPT/Cursor) untuk coding
+   ✅ Template prompts untuk backend/frontend/AI service
+   ✅ Workflow: AI-assisted development
+   ✅ Contoh conversations dengan AI
+   ✅ Best practices & common mistakes
+   ✅ 3-4x faster development dengan AI!
+   
+   📌 WAJIB BACA! Semua team bisa leverage AI untuk coding cepat!
+
+1f. 🔀 GIT_WORKFLOW_STRATEGY.md (~40 pages) ⭐⭐⭐
+   ✅ Strategi Git untuk 3 developers (Fikrul, Terik, Ronal)
+   ✅ PARALLEL work (bukan sequential) - 3x faster!
+   ✅ Branch strategy (backend-dev, frontend-dev, ai-service-dev)
+   ✅ Avoid merge conflicts (stay in your folder)
+   ✅ Integration schedule (Week 4, 8, 12)
+   ✅ Commit message guidelines
+   ✅ Daily workflow step-by-step
+   
+   📌 WAJIB BACA! Mencegah konflik Git dan koordinasi tim!
+
+1g. 🔴 DISKUSI_ARSITEKTUR_AI.md (~25 pages) ⭐⭐⭐⭐⭐ URGENT!
+   ✅ Opsi A: Backend Only (Simple - recommended untuk kuliah)
+   ✅ Opsi B: AI Service Terpisah (Complex - impressive tapi risky)
+   ✅ Opsi C: Hybrid (Start simple, upgrade optional - best balance)
+   ✅ Comparison table lengkap (time, complexity, risk, quality)
+   ✅ Voting form untuk tim
+   ✅ Impact analysis ke timeline & workload
+   
+   📌 DISKUSI & VOTE WEEK 1! Keputusan ini blocking development!
 
 2. 🌐 API_ENDPOINTS_COMPLETE.md (~25 pages)
    ✅ 40+ API endpoints documented
@@ -147,10 +202,11 @@ BACKEND TEAM (FIKRUL):
 FRONTEND TEAM (TERIK):
    1. Baca: MULAI_DARI_SINI.md (Section Terik)
    2. Baca: TEAM_ASSIGNMENT.md (Bagian Terik)
-   3. Baca: PENJELASAN_SISTEM_NARRATIVE.md (Section 3 - Alur per Role)
-   4. Baca: API_ENDPOINTS_COMPLETE.md (understand contracts)
-   5. Lihat: IMPLEMENTASI_TIMELINE.md Week 1 tasks
-   6. Start: Setup Expo + basic screens
+   3. 🎨 Baca: UI_UX_DESIGN_SYSTEM.md (WAJIB - Design guidelines lengkap!)
+   4. Baca: PENJELASAN_SISTEM_NARRATIVE.md (Section 3 - Alur per Role)
+   5. Baca: API_ENDPOINTS_COMPLETE.md (understand contracts)
+   6. Lihat: IMPLEMENTASI_TIMELINE.md Week 1 tasks
+   7. Start: Setup Expo + implement designs dari UI_UX_DESIGN_SYSTEM.md
 
 AI SERVICE TEAM (RONAL):
    1. Baca: MULAI_DARI_SINI.md (Section Ronal)
