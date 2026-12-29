@@ -1,58 +1,278 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Disaster Logistics API - Python FastAPI Backend
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Backend API untuk sistem manajemen logistik bencana dengan AI optimization.
 
-## About Laravel
+## 🚀 Quick Start
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+### 1. Install Python 3.10+
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+Pastikan Python sudah terinstall:
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+python --version
+# Should be 3.10 or higher
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+### 2. Create Virtual Environment
 
-## Contributing
+```bash
+# Windows
+python -m venv venv
+venv\Scripts\activate
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+# Linux/Mac
+python -m venv venv
+source venv/bin/activate
+```
 
-## Code of Conduct
+### 3. Install Dependencies
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```bash
+pip install -r requirements.txt
+```
 
-## Security Vulnerabilities
+### 4. Setup Environment Variables
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+# Copy .env.example to .env
+copy .env.example .env  # Windows
+cp .env.example .env    # Linux/Mac
 
-## License
+# Edit .env file dengan text editor
+# Set DATABASE_URL, SECRET_KEY, dll
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 5. Create Database Tables
+
+```bash
+# Using SQLAlchemy (auto-create on first run)
+python -c "from app.database import engine; from app.models import base; base.Base.metadata.create_all(bind=engine)"
+
+# Or just run the app (akan auto-create tables)
+```
+
+### 6. Run Development Server
+
+```bash
+# Method 1: Using uvicorn directly
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+
+# Method 2: Using python
+python -m app.main
+
+# Method 3: Using the main.py script
+python app/main.py
+```
+
+Server akan berjalan di: **http://localhost:8000**
+
+### 7. Access API Documentation
+
+Buka browser:
+- **Swagger UI:** http://localhost:8000/docs
+- **ReDoc:** http://localhost:8000/redoc
+
+## 📁 Project Structure
+
+```
+backend/
+├── app/
+│   ├── __init__.py
+│   ├── main.py              # FastAPI app entry point
+│   ├── config.py            # Configuration & settings
+│   ├── database.py          # Database connection
+│   ├── dependencies.py      # FastAPI dependencies (auth, etc)
+│   │
+│   ├── models/              # SQLAlchemy models (database tables)
+│   │   ├── __init__.py
+│   │   ├── base.py
+│   │   └── user.py
+│   │
+│   ├── schemas/             # Pydantic schemas (validation)
+│   │   ├── __init__.py
+│   │   └── user.py
+│   │
+│   ├── routers/             # API endpoints
+│   │   ├── __init__.py
+│   │   └── auth.py          # Auth endpoints (register, login)
+│   │
+│   ├── services/            # Business logic
+│   │   ├── __init__.py
+│   │   └── auth_service.py  # JWT, password hashing
+│   │
+│   ├── ai/                  # AI algorithms
+│   │   └── __init__.py
+│   │
+│   └── utils/               # Utility functions
+│       └── __init__.py
+│
+├── tests/                   # Unit tests
+├── requirements.txt         # Python dependencies
+├── .env.example            # Environment variables template
+├── .env                    # Environment variables (not in git)
+└── README.md              # This file
+```
+
+## 🔑 API Endpoints
+
+### Authentication
+
+| Method | Endpoint | Description | Auth Required |
+|--------|----------|-------------|---------------|
+| POST | `/api/auth/register` | Register new user | No |
+| POST | `/api/auth/login` | Login & get JWT token | No |
+| POST | `/api/auth/logout` | Logout user | Yes |
+| GET | `/api/auth/me` | Get current user info | Yes |
+
+### Example: Register User
+
+```bash
+curl -X POST "http://localhost:8000/api/auth/register" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "John Doe",
+    "email": "john@example.com",
+    "password": "password123",
+    "phone": "08123456789",
+    "role": "coordinator"
+  }'
+```
+
+### Example: Login
+
+```bash
+curl -X POST "http://localhost:8000/api/auth/login" \
+  -H "Content-Type: application/x-www-form-urlencoded" \
+  -d "username=john@example.com&password=password123"
+```
+
+Response:
+```json
+{
+  "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...",
+  "token_type": "bearer"
+}
+```
+
+### Example: Get Current User (with token)
+
+```bash
+curl -X GET "http://localhost:8000/api/auth/me" \
+  -H "Authorization: Bearer YOUR_TOKEN_HERE"
+```
+
+## 🗄️ Database
+
+### SQLite (Development)
+
+Default database: `disaster_logistics.db` (SQLite file)
+
+Sudah configured di `.env`:
+```
+DATABASE_URL=sqlite:///./disaster_logistics.db
+```
+
+### MySQL (Production)
+
+Untuk production, gunakan MySQL:
+```
+DATABASE_URL=mysql+pymysql://user:password@localhost:3306/disaster_logistics
+```
+
+### Database Schema
+
+**Tables:**
+1. `users` - User accounts & authentication
+2. `disasters` - Disaster reports (akan dibuat nanti)
+3. `warehouses` - Supply warehouses (akan dibuat nanti)
+4. `deliveries` - Delivery missions (akan dibuat nanti)
+5. ... (11 tables total)
+
+## 🧪 Testing
+
+```bash
+# Run all tests
+pytest
+
+# Run with coverage
+pytest --cov=app
+
+# Run specific test file
+pytest tests/test_auth.py
+```
+
+## 🛠️ Development
+
+### Add New Endpoint
+
+1. Create schema in `app/schemas/`
+2. Create model in `app/models/` (if database table needed)
+3. Create router in `app/routers/`
+4. Register router in `app/main.py`
+
+### Database Migrations (dengan Alembic)
+
+Install Alembic:
+```bash
+pip install alembic
+alembic init alembic
+```
+
+Create migration:
+```bash
+alembic revision --autogenerate -m "Add new field"
+alembic upgrade head
+```
+
+## 📝 Environment Variables
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `DATABASE_URL` | Database connection string | `sqlite:///./disaster_logistics.db` |
+| `SECRET_KEY` | JWT secret key | (must change in production!) |
+| `DEBUG` | Debug mode | `True` |
+| `ALLOWED_ORIGINS` | CORS allowed origins | `["http://localhost:3000"]` |
+
+## 🚢 Deployment
+
+### Railway (Free Tier)
+
+```bash
+# Install Railway CLI
+npm install -g @railway/cli
+
+# Login
+railway login
+
+# Deploy
+railway up
+```
+
+### Docker
+
+```bash
+# Build image
+docker build -t disaster-api .
+
+# Run container
+docker run -p 8000:8000 disaster-api
+```
+
+## 📚 Resources
+
+- **FastAPI Docs:** https://fastapi.tiangolo.com/
+- **SQLAlchemy Docs:** https://docs.sqlalchemy.org/
+- **Pydantic Docs:** https://docs.pydantic.dev/
+
+## 👥 Team
+
+- **Fikrul:** Backend Developer (REST API & CRUD)
+- **Ronal:** AI Developer & Backend Architect (AI algorithms & setup)
+
+## 📄 License
+
+This project is for college assignment (Mobile Programming 2, Semester 7)
+
+---
+
+**Status:** ✅ Authentication endpoints ready!  
+**Next:** Implement Disaster, Warehouse, Delivery endpoints
